@@ -12,6 +12,10 @@ public class ServerClass {
 
             OutputStream output = socket.getOutputStream();
             PrintWriter writer = new PrintWriter(output, true);
+
+            BufferedReader reader = new BufferedReader(new InputStreamReader(socket.getInputStream()));
+            String message = reader.readLine();
+            System.out.println("Received from client: " + message);
             writer.println("Hello Client!!");
 
             // Close resources
